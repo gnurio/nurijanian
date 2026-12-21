@@ -39,6 +39,20 @@ export const projects: Project[] = [
     url: "https://prodmgmt.world",
     type: "business",
     tags: ["Community", "Product Management", "AI"]
+  },
+  {
+    title: "Crate Wall",
+    description: "An infinite, interactive gallery celebrating the extravagant visual culture of Southern rap, from Houston's DJ Screw to the diamond-encrusted artwork of No Limit and Cash Money. Dig through 85 real album covers, discover the designers behind them, then flip to an alternate universe of AI-generated records that never existed.",
+    url: "https://crate-wall.vercel.app/",
+    type: "app",
+    tags: ["Music", "Design", "AI", "6.3 Astra"]
+  },
+  {
+    title: "Rewind",
+    description: "A way to go back to the 90s and watch movies the old way.",
+    url: "https://rewind-mu-seven.vercel.app/",
+    type: "app",
+    tags: ["Movies", "Nostalgia", "6.3 Astra"]
   }
 ];
 
