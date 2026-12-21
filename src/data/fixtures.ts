@@ -45,14 +45,14 @@ export const projects: Project[] = [
     description: "An infinite, interactive gallery celebrating the extravagant visual culture of Southern rap, from Houston's DJ Screw to the diamond-encrusted artwork of No Limit and Cash Money. Dig through 85 real album covers, discover the designers behind them, then flip to an alternate universe of AI-generated records that never existed.",
     url: "https://crate-wall.vercel.app/",
     type: "app",
-    tags: ["Music", "Design", "AI", "6.3 Astra"]
+    tags: ["Music", "Design", "AI"]
   },
   {
     title: "Rewind",
-    description: "A way to go back to the 90s and watch movies the old way.",
+    description: "Rewind turns your browser into a '90s living room. Pick a handwritten VHS tape or bring your own video, slide it into the VCR, and watch it on a glowing tube TV, complete with the soft picture, tape hiss, and mechanical clunk of movie night.",
     url: "https://rewind-mu-seven.vercel.app/",
     type: "app",
-    tags: ["Movies", "Nostalgia", "6.3 Astra"]
+    tags: ["Movies", "Nostalgia"]
   }
 ];
 
