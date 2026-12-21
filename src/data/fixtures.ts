@@ -39,36 +39,18 @@ export const projects: Project[] = [
     url: "https://prodmgmt.world",
     type: "business",
     tags: ["Community", "Product Management", "AI"]
-  },
-  {
-    title: "lockinfocus.app",
-    description: "Science-backed focus timer using Andrew Huberman's visual focus training protocol. 5-minute structured exercises designed specifically for ADHD brains, students, and deep work.",
-    url: "https://lockinfocus.app",
-    type: "tool",
-    tags: ["Neuroscience", "ADHD", "Productivity", "Focus Training"]
   }
 ];
 
 // Re-export writing items (filter out appearances as they're shown separately)
+// Writing section is hidden for now; set to true to bring it back.
+export const showWriting = false;
 export const writing = writingItems.filter(item => item.type !== 'appearance');
 
-export const quickLinks = [
-  {
-    label: "Resume",
-    url: "https://docs.google.com/document/d/1nPU6ZuTTpvXnb-qhURQr2-1Xla1dc6w1ViKQvdu1g7U/edit?usp=sharing",
-    description: "CV"
-  },
-  {
-    label: "Weekly insights",
-    url: "https://nurijanian.substack.com/",
-    description: "newsletter"
-  },
-  {
-    label: "Long-form writing",
-    url: "https://x.com/nurijanian/articles",
-    description: "essays and articles"
-  }
-];
+// Quick links are hidden for now (only LinkedIn and X are shown).
+// Previous entries: Resume (Google Doc CV), Weekly insights (nurijanian.substack.com),
+// Long-form writing (x.com/nurijanian/articles).
+export const quickLinks: { label: string; url: string; description: string }[] = [];
 
 export { appearances };
 
@@ -79,7 +61,7 @@ export const socialLinks: SocialLink[] = [
     handle: "g-nurijanian"
   },
   {
-    name: "Twitter",
+    name: "X",
     url: "https://x.com/nurijanian",
     handle: "@nurijanian"
   }

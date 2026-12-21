@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Circle, ChevronRight, Menu } from 'lucide-react';
-import { profile, projects, writing, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
+import { profile, projects, writing, showWriting, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
 
 /**
  * VARIANT D: Linkinus-Style (Mac IRC Client)
@@ -31,7 +31,7 @@ export default function VariantD() {
     { id: 'writing' as Section, label: 'Writing', color: 'bg-purple-500' },
     { id: 'links' as Section, label: 'Links', color: 'bg-orange-500' },
     { id: 'curiosities' as Section, label: 'Curiosities', color: 'bg-teal-500' },
-  ];
+  ].filter(s => showWriting || s.id !== 'writing');
 
   return (
     <div className="h-screen flex bg-[#f5f5f5] font-mono text-sm">
@@ -227,7 +227,7 @@ export default function VariantD() {
             </div>
           )}
 
-          {activeSection === 'writing' && (
+          {showWriting && activeSection === 'writing' && (
             <div className="max-w-3xl space-y-3">
               {writing.map((item, idx) => (
                 <div
@@ -267,6 +267,7 @@ export default function VariantD() {
 
           {activeSection === 'links' && (
             <div className="max-w-2xl space-y-6">
+              {quickLinks.length > 0 && (
               <div>
                 <h3 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Quick Links</h3>
                 <div className="space-y-2">
@@ -292,8 +293,9 @@ export default function VariantD() {
                   ))}
                 </div>
               </div>
+              )}
 
-              <div className="pt-4 border-t border-gray-200">
+              <div className={quickLinks.length > 0 ? 'pt-4 border-t border-gray-200' : ''}>
                 <h3 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Social</h3>
                 <div className="space-y-2">
                   {socialLinks.map((link, idx) => (

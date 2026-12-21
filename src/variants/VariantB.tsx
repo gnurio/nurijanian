@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { profile, projects, writing, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
+import { profile, projects, writing, showWriting, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
 
 /**
  * VARIANT B: Terminal/Command Line
@@ -64,11 +64,13 @@ export default function VariantB() {
                   • projects - List projects and applications
                 </button>
               </div>
+              {showWriting && (
               <div className="ml-4">
                 <button onClick={() => setCurrentView('writing')} className="hover:text-green-300 transition-colors">
                   • writing  - Show recent articles
                 </button>
               </div>
+              )}
               <div className="ml-4">
                 <button onClick={() => setCurrentView('links')} className="hover:text-green-300 transition-colors">
                   • links       - Quick links and social
@@ -143,7 +145,7 @@ export default function VariantB() {
               </>
             )}
 
-            {currentView === 'writing' && (
+            {showWriting && currentView === 'writing' && (
               <>
                 <div className="text-green-500">
                   <span className="text-green-600">user@portfolio:~$</span> cat ~/writing/*.md
@@ -173,6 +175,7 @@ export default function VariantB() {
                   <span className="text-green-600">user@portfolio:~$</span> cat ~/.shortcuts
                 </div>
                 <div className="ml-4 space-y-3">
+                  {quickLinks.length > 0 && (
                   <div>
                     <div className="text-green-500 mb-2"># Quick Links</div>
                     {quickLinks.map((link, idx) => (
@@ -184,7 +187,8 @@ export default function VariantB() {
                       </div>
                     ))}
                   </div>
-                  <div className="pt-2 border-t border-green-900">
+                  )}
+                  <div className={quickLinks.length > 0 ? 'pt-2 border-t border-green-900' : ''}>
                     <div className="text-green-500 mb-2"># Social</div>
                     {socialLinks.map((link, idx) => (
                       <div key={idx} className="text-green-400 ml-2">

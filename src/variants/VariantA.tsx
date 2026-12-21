@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowRight, Circle } from 'lucide-react';
-import { profile, projects, writing, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
+import { profile, projects, writing, showWriting, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
 
 /**
  * VARIANT A: Classic IRC 3-Panel Layout
@@ -30,7 +30,7 @@ export default function VariantA() {
     { id: 'writing' as Channel, label: '#writing', count: writing.length },
     { id: 'links' as Channel, label: '#links', count: quickLinks.length + socialLinks.length },
     { id: 'curiosities' as Channel, label: '#curiosities', count: 1 },
-  ];
+  ].filter(c => showWriting || c.id !== 'writing');
 
   return (
     <div className="h-screen flex flex-col bg-[#f0f0f0] font-mono text-sm">
@@ -173,7 +173,7 @@ export default function VariantA() {
               </>
             )}
 
-            {activeChannel === 'writing' && (
+            {showWriting && activeChannel === 'writing' && (
               <>
                 <div className="flex gap-3">
                   <span className="hidden sm:inline text-gray-500">[{currentTime}]</span>
@@ -204,6 +204,7 @@ export default function VariantA() {
 
             {activeChannel === 'links' && (
               <>
+                {quickLinks.length > 0 && (
                 <div className="flex gap-3">
                   <span className="hidden sm:inline text-gray-500">[{currentTime}]</span>
                   <div>
@@ -211,6 +212,7 @@ export default function VariantA() {
                     <span className="text-gray-800"> Quick links:</span>
                   </div>
                 </div>
+                )}
                 {quickLinks.map((link, idx) => (
                   <div key={idx} className="flex gap-3 ml-4 sm:ml-16">
                     <span className="hidden sm:inline text-gray-500">[{currentTime}]</span>
@@ -222,7 +224,7 @@ export default function VariantA() {
                     </div>
                   </div>
                 ))}
-                <div className="flex gap-3 mt-4">
+                <div className={`flex gap-3 ${quickLinks.length > 0 ? 'mt-4' : ''}`}>
                   <span className="hidden sm:inline text-gray-500">[{currentTime}]</span>
                   <div>
                     <span className="text-[#0066cc] font-bold">&lt;{profile.name}&gt;</span>

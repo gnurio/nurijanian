@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Minus, Square, X, Folder, FileText, User, BookOpen } from 'lucide-react';
-import { profile, projects, writing, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
+import { profile, projects, writing, showWriting, quickLinks, socialLinks, appearances, exaptationDefinition, exaptationEtymology, exaptationExamples } from '../data/fixtures';
 
 /**
  * VARIANT C: Windows 95/98 Style
@@ -29,7 +29,7 @@ export default function VariantC() {
     { id: 'projects' as WindowType, title: 'My Projects', icon: Folder },
     { id: 'writing' as WindowType, title: 'Writing', icon: FileText },
     { id: 'curiosities' as WindowType, title: 'Curiosities', icon: BookOpen },
-  ];
+  ].filter(w => showWriting || w.id !== 'writing');
 
   const Window = ({ type, title, icon: Icon, children }: { type: WindowType; title: string; icon: any; children: React.ReactNode }) => {
     const isActive = activeWindow === type;
@@ -113,6 +113,7 @@ export default function VariantC() {
             </div>
 
             <div className="border-t-2 border-[#808080] pt-4 space-y-4">
+              {quickLinks.length > 0 && (
               <div>
                 <div className="font-bold mb-2 text-[#0000aa]">Quick Links</div>
                 <div className="space-y-2">
@@ -130,6 +131,7 @@ export default function VariantC() {
                   ))}
                 </div>
               </div>
+              )}
 
               <div>
                 <div className="font-bold mb-2 text-[#0000aa]">Social</div>
@@ -207,6 +209,7 @@ export default function VariantC() {
           </div>
         </Window>
 
+        {showWriting && (
         <Window type="writing" title="Writing" icon={FileText}>
           <div className="space-y-4">
             {writing.map((item, idx) => (
@@ -233,6 +236,7 @@ export default function VariantC() {
             ))}
           </div>
         </Window>
+        )}
 
         <Window type="curiosities" title="Curiosities" icon={BookOpen}>
           {curiositySubpage === null && (

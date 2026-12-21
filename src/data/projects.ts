@@ -21,12 +21,5 @@ export const projects: Project[] = [
     url: "https://example.com",
     type: "app",
     tags: ["React", "TypeScript"]
-  },
-  {
-    title: "lockinfocus.app",
-    description: "Science-backed focus timer using Andrew Huberman's visual focus training protocol. 5-minute structured exercises designed specifically for ADHD brains, students, and deep work. Combines neuroscience research with practical productivity to help you enter flow state faster.",
-    url: "https://lockinfocus.app",
-    type: "tool",
-    tags: ["Neuroscience", "ADHD", "Productivity", "Focus Training"]
   }
 ];
