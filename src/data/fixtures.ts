@@ -53,6 +53,20 @@ export const projects: Project[] = [
     url: "https://rewind-mu-seven.vercel.app/",
     type: "app",
     tags: ["Movies", "Nostalgia"]
+  },
+  {
+    title: "Geometrier",
+    description: "Posters drawn from mathematics, printed in four inks.",
+    url: "https://geometrier.com/",
+    type: "business",
+    tags: ["Posters", "Mathematics", "Design"]
+  },
+  {
+    title: "agentharnesses.dev",
+    description: "How every agentic coding harness works, what it supports, and how to choose one for your team.",
+    url: "https://www.agentharnesses.dev/",
+    type: "tool",
+    tags: ["AI", "Coding Agents", "Guide"]
   }
 ];
 
